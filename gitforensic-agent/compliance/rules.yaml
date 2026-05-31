@@ -1,0 +1,102 @@
+rules:
+  - id: 1
+    title: ".env or secrets committed"
+    severity: critical
+    checks:
+      - ".env, .env.local, credentials.json in tree or git history"
+      - "API keys, tokens, private keys in tracked files"
+  - id: 2
+    title: "node_modules tracked"
+    severity: high
+    checks:
+      - "node_modules/ committed to git"
+  - id: 3
+    title: "Build artifacts committed"
+    severity: medium
+    checks:
+      - ".next, dist, build, out directories tracked"
+  - id: 4
+    title: "System or design files exposed"
+    severity: medium
+    checks:
+      - ".DS_Store, Thumbs.db, Figma/raw design exports in repo"
+  - id: 5
+    title: "Infrastructure configs exposed"
+    severity: high
+    checks:
+      - "docker-compose with secrets, k8s manifests, terraform state, CI secrets"
+  - id: 6
+    title: "Database schema or seeds public"
+    severity: high
+    checks:
+      - "prisma/schema, migrations with real data, seed files with PII"
+  - id: 7
+    title: "Auth logic overly visible or weak"
+    severity: high
+    checks:
+      - "hardcoded JWT secrets, auth bypass, missing middleware"
+  - id: 8
+    title: "Insecure cookie or session config"
+    severity: high
+    checks:
+      - "secure: false, sameSite none without secure, httpOnly false on sensitive cookies"
+  - id: 9
+    title: "No input validation or rate limiting"
+    severity: medium
+    checks:
+      - "raw SQL string concat, unvalidated req.body, no rate limit on auth routes"
+  - id: 10
+    title: "Default admin credentials"
+    severity: critical
+    checks:
+      - "admin/admin, password123, default seed users with known passwords"
+  - id: 11
+    title: "Internal folder structure leaked"
+    severity: low
+    checks:
+      - "internal/, private/, admin-only paths documented or exposed in README"
+  - id: 12
+    title: "Test or script files with secrets committed"
+    severity: high
+    checks:
+      - "test fixtures with real keys, debug scripts with tokens"
+  - id: 13
+    title: "Full user object returned in API"
+    severity: medium
+    checks:
+      - "password hash, reset tokens, internal fields in JSON responses"
+  - id: 14
+    title: "Missing or leaking error handling"
+    severity: medium
+    checks:
+      - "stack traces to client, verbose errors in production config"
+  - id: 15
+    title: "Weak .gitignore"
+    severity: medium
+    checks:
+      - "missing .env, node_modules, dist; secrets patterns not ignored"
+  - id: 16
+    title: "Ops and dev files mixed with app"
+    severity: low
+    checks:
+      - "deploy keys, backup dumps, .bak, local-only configs in root"
+  - id: 17
+    title: "Repository size bloat"
+    severity: low
+    checks:
+      - "large binaries, vendored deps, media committed unnecessarily"
+  - id: 18
+    title: "Tech stack fingerprinting"
+    severity: low
+    checks:
+      - "X-Powered-By, verbose package.json scripts exposing internals"
+  - id: 19
+    title: "No security guardrails"
+    severity: medium
+    checks:
+      - "no helmet, cors *, missing CSP, no dependency audit scripts"
+  - id: 20
+    title: "Push-first workflow signals"
+    severity: low
+    checks:
+      - "WIP commits, fix later messages, disabled lint in CI, skipped hooks"

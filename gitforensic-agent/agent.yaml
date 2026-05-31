@@ -1,0 +1,25 @@
+spec_version: "0.1.0"
+name: gitforensic
+version: 1.0.0
+description: Read-only GitHub repo security scanner (20 vibe-coder rules)
+
+model:
+  preferred: "anthropic:claude-sonnet-4-5-20250929"
+  fallback:
+    - "openai:gpt-4o-mini"
+  constraints:
+    temperature: 0.2
+    max_tokens: 8192
+
+tools: [cli, read, memory]
+
+runtime:
+  max_turns: 40
+  timeout: 300
+
+compliance:
+  risk_level: high
+  human_in_the_loop: false
+  recordkeeping:
+    audit_logging: true
+    retention_days: 90

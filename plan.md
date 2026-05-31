@@ -163,3 +163,21 @@ You do not wait for permission to be thorough. Thoroughness is your default stat
 ---
  
 *"The most dangerous repository is the one that looks fine."*
+
+---
+
+## UI & report model (important)
+
+The list above (rules 1–20) is a **reference** — types of vibe-coder mistakes to hunt for (secrets, node_modules, weak auth, etc.). It is **not** a fixed dashboard with 20 rows every scan.
+
+| Wrong | Right |
+|-------|--------|
+| Always show 20 table rows (green/red) | Show **only findings** that exist in **this** repo |
+| One row per rule ID | One row per **issue** (variable count: 0, 3, 15…) |
+| Empty rules shown as "clear" | Clean repo → **"No issues found"** (or short summary), not 20 green checkmarks |
+
+**Dashboard table columns (v1):** Severity | File | Line | Issue | Category (rule tag)
+
+**Optional:** filter by severity or by reference category (1–20). Tags on findings, not a mandatory checklist grid.
+
+**GitAgent output:** `findings[]` only — see `gitforensic-agent/skills/scan-report/SKILL.md`.
